@@ -1,0 +1,9 @@
+# Versions used for the runs added in the revision (RTX 4060 Laptop GPU, CUDA 12.8)
+torch==2.11.0
+torchvision==0.26.0
+medmnist==3.0.2
+numpy==2.5.4
+scikit-learn==1.10.0
+scipy==1.18.1
+pandas==3.1.2
+matplotlib==3.11.2
