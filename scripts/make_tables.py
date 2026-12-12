@@ -160,7 +160,7 @@ for metric, name in [("precision", "Precision"), ("recall", "Recall"), ("f1", "F
         rows.append(f"{lab} & " + " & ".join(cells))
     rows.append("\\midrule") if metric != "auc" else None
 write("tab_perclass.tex", table("tab:perclass", f"Supplementary: per-diagnosis precision, recall, F1 and one-vs-rest AUC on the test set for the principal configurations (mean over {seedtxt} seeds; standard deviations in the released per\\_class\\_summary.csv). -- : undefined because the class was never predicted.",
-      "lrrrrrrr", "Configuration & akiec & bcc & bkl & df & mel & nv & vasc", rows))
+      "lrrrrrrr", "Configuration & akiec & bcc & bkl & df & mel & nv & vasc", rows, resize=False))
 
 # ---------------- Factorial (#1)
 fac_rows, eff_rows, eff_all = [], [], []
