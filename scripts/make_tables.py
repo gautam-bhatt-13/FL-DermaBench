@@ -305,8 +305,9 @@ if len(r[r.algo.isin(["scaffold", "fednova"])]):
         drows.append(f"{SP[s_]} & {LV[n]} & {NAME[a]} $-$ {NAME[ref]} & {fci(sa)} & {fp(qa)} & {fci(sb)} & {fp(qb)} & {sa['n']}")
     write("tab_baselines.tex",
           table("tab:baselines", f"SCAFFOLD and FedNova compared with FedAvg, FedProx and the standard objective with partial updates kept (Standard+Keep), $K=4$ clients (test metrics, mean $\\pm$ SD over seeds). SCAFFOLD, FedNova, FedProx and Standard+Keep accept partial updates; FedAvg discards them. With no interruptions Standard+Keep is identical to FedAvg.",
-                "lllrrrrr", "Partition & Interrupted & Metric & FedAvg & FedProx & Standard+Keep & SCAFFOLD & FedNova", brows)
-          + table("tab:baselines-diff", f"Paired differences for SCAFFOLD and FedNova against FedProx and against the standard objective with partial updates kept (FedAvg when nothing is interrupted): mean [95\\% CI], with Holm-adjusted p across the {len(keys)} comparisons of each metric.",
+                "lllrrrrr", "Partition & Interrupted & Metric & FedAvg & FedProx & Standard+Keep & SCAFFOLD & FedNova", brows))
+    write("tab_baselines_diff.tex",
+          table("tab:baselines-diff", f"Paired differences for SCAFFOLD and FedNova against FedProx and against the standard objective with partial updates kept (FedAvg when nothing is interrupted): mean [95\\% CI], with Holm-adjusted p across the {len(keys)} comparisons of each metric.",
                   "llllrlrr", "Partition & Interrupted & Comparison & $\\Delta$ AUC & $p_{\\mathrm{Holm}}$ & $\\Delta$ Balanced acc. & $p_{\\mathrm{Holm}}$ & Seeds", drows))
     for (s_, n, a, ref, sa, sb), qa in zip(keys, pa):
         notes.append(f"baseline {s_} {n}/4 {a}-{ref}: dAUC {sa['mean']:+.3f} [{sa['lo']:+.3f},{sa['hi']:+.3f}] pHolm {qa:.3f} dBA {sb['mean']:+.3f}")
